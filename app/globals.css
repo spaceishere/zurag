@@ -1,0 +1,26 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #edf1f0; color: #182620; font-family: system-ui, sans-serif; }
+main { max-width: 970px; margin: auto; padding: 32px 20px; }
+header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+h1 { margin: 0; font-size: 2rem; }
+p { margin: 6px 0 0; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+button { font: inherit; padding: 10px 16px; border: 1px solid #a4b6ae; border-radius: 8px; background: white; color: inherit; cursor: pointer; }
+.primary { background: #185443; color: white; border-color: #185443; }
+button:disabled { opacity: .45; cursor: default; }
+.info { margin: 20px 0 12px; font-size: .9rem; }
+.side { margin: 0 auto 20px; max-width: 740px; }
+h2 { font-size: 1rem; margin: 0 0 8px; }
+footer { text-align: center; }
+.sheet { display: grid; grid-template: repeat(5, minmax(0, 1fr)) / repeat(5, minmax(0, 1fr)); width: min(100%, 740px); aspect-ratio: 210 / 297; margin: auto; padding: min(3.5%, 28px); gap: 4px; background: white; box-shadow: 0 5px 25px #162c2120; }
+.sheet img { display: block; width: 100%; height: 100%; min-width: 0; min-height: 0; object-fit: contain; }
+.empty { grid-area: 1 / 1 / -1 / -1; align-self: center; text-align: center; color: #52645c; }
+@page { size: A4 portrait; margin: 8mm; }
+@media print {
+  html, body { margin: 0; padding: 0; background: white; }
+  main { max-width: none; margin: 0; padding: 0; }
+  header, .info, .empty, h2, footer { display: none; }
+  .side { margin: 0; max-width: none; }
+  .side + .side { break-before: page; }
+  .sheet { width: 100%; height: 280mm; aspect-ratio: auto; gap: 1mm; margin: 0; padding: 0; box-shadow: none; break-inside: avoid; }
+}
